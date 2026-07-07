@@ -35,12 +35,12 @@ jobs: #Define os 3 Jobs que serão executados no workflow
         uses: actions/checkout@v4
 
       - name: Build tests
-        run: |
-          sudo apt-get install libcriterion-dev
-          sudo apt-get install meson
-          cd test
-          gcc -o test test.c -lcriterion
-          ./test --xml > test.xml
+  run: |
+    sudo apt-get update
+    sudo apt-get install -y libcriterion-dev meson
+    cd test
+    gcc -o test test.c -lcriterion
+    ./test --xml > test.xml
      
       - name: Show results
         uses: EnricoMi/publish-unit-test-result-action@v2
